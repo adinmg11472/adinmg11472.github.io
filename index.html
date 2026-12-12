@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script>window.__errs=[];window.addEventListener("error",function(e){try{window.__errs.push(e.message||"unknown");var b=document.getElementById("errBar");if(b){b.style.display="block";b.textContent="脚本报错："+(e.message||"unknown");}}catch(_){}});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURORA 光域音影工坊 · 在线照片转视频 / 音视频格式转换 / 母带调音</title>
 <meta name="description" content="光域音影工坊（AURORA MEDIA STUDIO）：浏览器本地运行的照片转视频、图片/视频/音频格式互转、视频抽音轨、母带调音工具。支持一键通透修复、空拍检测、弱段抬升与响度匹配，文件不上传、不收集。">
@@ -555,6 +556,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 </style>
 </head>
 <body>
+<div id="errBar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:10px 14px;background:#3a0d16;color:#ffb3c1;font:12px/1.5 ui-monospace,monospace;border-top:1px solid #ff5f7a"></div>
 <canvas id="bgFX"></canvas>
 <div class="grain"></div>
 <div class="shell">
@@ -584,6 +586,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   </nav>
   <div class="top-right">
     <span class="live-pill"><i></i>ENGINE READY</span>
+    <span style="font:10px/1 var(--mono);color:#6f86a0;letter-spacing:.12em">v1.0.2</span>
   </div>
 </header>
 <!-- ================= 视图：首页 ================= -->
@@ -1243,6 +1246,12 @@ function route() {
   }
 }
 addEventListener('hashchange', route);
+document.addEventListener('click', function (e) {
+  var el = e.target && e.target.closest ? e.target.closest('[data-route]') : null;
+  if (!el) return;
+  var target = '#/' + el.dataset.route;
+  if (location.hash === target) { route(); } else { location.hash = target; route(); }
+}, true);
 $$('[data-route]').forEach(el => el.addEventListener('click', () => {
   const target = '#/' + el.dataset.route;
   if (location.hash === target) route(); else location.hash = target;
